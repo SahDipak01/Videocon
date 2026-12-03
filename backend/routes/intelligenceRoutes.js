@@ -14,6 +14,8 @@ router.post("/meetings/:meetingId/consent",controller.setRecordingConsent);
 router.get("/meetings/:meetingId/consent",controller.getRecordingConsent);
 router.get("/meetings/:meetingId/ice-servers",controller.getIceServers);
 
+router.get("/meetings/:meetingId/transcripts",controller.listTranscripts);
+router.delete("/meetings/:meetingId/transcripts",controller.deleteTranscripts);
 router.post("/meetings/:meetingId/transcripts",controller.submitTranscript);
 router.post("/meetings/:meetingId/transcripts/audio",express.raw({type:"audio/*",limit:"3mb"}),controller.transcribeAudio);
 router.post("/meetings/:meetingId/search",controller.searchMemory);
@@ -28,6 +30,7 @@ router.patch("/gaps/:gapId",controller.updateGap);
 
 router.post("/meetings/:meetingId/translate",controller.translateCaption);
 router.post("/meetings/:meetingId/recaps",controller.generateRecap);
+router.post("/meetings/:meetingId/recaps/email",controller.emailRecap);
 router.get("/meetings/:meetingId/recaps/me",controller.getMyRecap);
 
 router.post("/meetings/:meetingId/network",controller.recordNetworkSnapshot);

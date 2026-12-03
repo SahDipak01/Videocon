@@ -2,6 +2,7 @@ const mongoose=require("mongoose");
 
 const meetingTranscriptSchema=new mongoose.Schema({
   meetingId:{type:mongoose.Schema.Types.ObjectId,ref:"Meeting",required:true,index:true},
+  chunkId:{type:String,trim:true},
   fullText:{type:String,default:""},
   language:{type:String,default:"en"},
   status:{type:String,enum:["pending","processing","ready","failed"],default:"pending"},
@@ -10,5 +11,7 @@ const meetingTranscriptSchema=new mongoose.Schema({
   retentionUntil:Date,
   error:String
 },{timestamps:true});
+
+meetingTranscriptSchema.index({meetingId:1,chunkId:1},{unique:true,sparse:true});
 
 module.exports=mongoose.model("MeetingTranscript",meetingTranscriptSchema);
