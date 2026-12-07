@@ -1,4 +1,5 @@
-const BACKEND_URL=(import.meta.env.VITE_BACKEND_URL||'http://localhost:8000').replace(/\/$/,'')
+const fallbackBackendUrl = import.meta.env.PROD ? window.location.origin : 'http://localhost:8000'
+const BACKEND_URL=(import.meta.env.VITE_BACKEND_URL||fallbackBackendUrl).replace(/\/$/,'')
 
 export const API_URL = `${BACKEND_URL}/api/user`
 export const SOCKET_URL = BACKEND_URL

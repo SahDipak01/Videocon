@@ -2,12 +2,13 @@ const {Server}=require("socket.io");
 const User=require("../models/userModel");
 const Meeting=require("../models/meetingModel");
 const {refreshRecordingConsent,broadcastRecordingConsent}=require("../services/meetingConsentService");
+const {getAllowedOrigins}=require("../utils/origins");
 
 let connections={};
 let messages={};
 
 const connectToSocket=(server)=>{
-  const allowedOrigins=(process.env.CORS_ORIGIN||"http://localhost:5173").split(",").map(origin=>origin.trim()).filter(Boolean);
+  const allowedOrigins=getAllowedOrigins();
   
   const io=new Server(server,{
     cors:{

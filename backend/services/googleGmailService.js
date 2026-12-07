@@ -7,8 +7,9 @@ const getGoogleConfig=()=>{
   const clientId=(process.env.GOOGLE_CLIENT_ID||"").trim();
   const clientSecret=(process.env.GOOGLE_CLIENT_SECRET||"").trim();
   const port=process.env.PORT||8000;
-  const redirectUri=(process.env.GOOGLE_REDIRECT_URI||`http://localhost:${port}/api/user/google/callback`).trim();
-  const frontendUrl=(process.env.FRONTEND_URL||(process.env.CORS_ORIGIN||"http://localhost:5173").split(",")[0]).trim().replace(/\/$/,"");
+  const renderUrl=(process.env.RENDER_EXTERNAL_URL||"").trim().replace(/\/$/,"");
+  const redirectUri=(process.env.GOOGLE_REDIRECT_URI||`${renderUrl||`http://localhost:${port}`}/api/user/google/callback`).trim();
+  const frontendUrl=(process.env.FRONTEND_URL||renderUrl||(process.env.CORS_ORIGIN||"http://localhost:5173").split(",")[0]).trim().replace(/\/$/,"");
   return {clientId,clientSecret,redirectUri,frontendUrl};
 };
 
